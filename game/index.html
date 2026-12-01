@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<meta name="description" content="Ember Isle: a lone forager survives days and shadow-wolf nights on a small island. Gather wood, stone and berries, build campfires and walls, and see the dawn.">
+<title>Ember Isle — a tiny survival game</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: #101a12;
+    overflow: hidden;
+    font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  }
+  #wrap {
+    position: fixed; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  canvas {
+    display: block;
+    background: #2c4a2a;
+    cursor: crosshair;
+    box-shadow: 0 0 60px rgba(0,0,0,.6);
+    image-rendering: auto;
+    max-width: 100vw;
+    max-height: 100vh;
+  }
+  #fallback {
+    position: fixed; inset: 0; display: none;
+    color: #f3e9c8; align-items: center; justify-content: center;
+    text-align: center; padding: 24px; font-size: 18px; line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+<div id="wrap"><canvas id="game" width="1280" height="720"></canvas></div>
+<div id="fallback">Ember Isle needs JavaScript and a canvas-capable browser.</div>
+<script>
+  if (!document.createElement("canvas").getContext) {
+    document.getElementById("fallback").style.display = "flex";
+  }
+</script>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
